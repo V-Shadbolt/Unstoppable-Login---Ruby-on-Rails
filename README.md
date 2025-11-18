@@ -13,7 +13,7 @@ A minimal Ruby on Rails application demonstrating OAuth authentication with Unst
 
 1. **Clone the repository**
    ```bash
-   git clone <your-repo-url>
+   git clone https://github.com/V-Shadbolt/Unstoppable-Login---Ruby-on-Rails
    cd rails-demo
    ```
 
@@ -28,21 +28,32 @@ A minimal Ruby on Rails application demonstrating OAuth authentication with Unst
    rails db:migrate
    ```
 
-4. **Configure environment variables**
+4. **Create an Unstoppable Domains OAuth Client**
    
-   Create a `.env` file in the root directory:
+   Follow these steps to set up your OAuth client:
+
+   a. Visit the [Unstoppable Domains Dashboard](https://dashboard.unstoppabledomains.com) and create a new client
+
+   b. Under the **"Branding"** tab, change the "Client Name" to the name of your app
+
+   c. Under the **"Login"** tab, set up a redirect URL that points to your server:
+      ```
+      http://localhost:3000/auth/unstoppable/callback
+      ```
+      (For production, use your production URL like `https://yourapp.com/auth/unstoppable/callback`)
+
+   d. Navigate to the **"Advanced"** tab and, under "Token Endpoint Authentication Method", choose **"Client Secret Post"**
+
+   e. Click **"Confirm Changes"**
+
+   f. Navigate back to the **"Login"** tab and copy your **Client ID** and **Client Secret**
+
+5. **Configure environment variables**
+   
+   Create a `.env` file in the root directory and paste your credentials:
    ```bash
-   UNSTOPPABLE_CLIENT_ID=your_client_id
-   UNSTOPPABLE_CLIENT_SECRET=your_client_secret
-   ```
-
-   Get these credentials from your [Unstoppable Domains Dashboard](https://dashboard.unstoppabledomains.com).
-
-5. **Configure OAuth redirect URI**
-   
-   In your Unstoppable Domains application settings, add this redirect URI:
-   ```
-   http://localhost:3000/auth/unstoppable/callback
+   UNSTOPPABLE_CLIENT_ID=your_client_id_from_dashboard
+   UNSTOPPABLE_CLIENT_SECRET=your_client_secret_from_dashboard
    ```
 
 ## Usage
