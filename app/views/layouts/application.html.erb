@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>RailsDemo</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="unstoppable-client-id" content="<%= ENV['UNSTOPPABLE_CLIENT_ID'] %>">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+    
+    <style>
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        max-width: 800px;
+        margin: 50px auto;
+        padding: 20px;
+        background: #f5f5f5;
+      }
+      .container {
+        background: white;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+      h1 {
+        color: #4c47f7;
+        margin-bottom: 10px;
+      }
+      .btn {
+        background: linear-gradient(135deg, #4c47f7 0%, #6b66ff 100%);
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        transition: transform 0.2s, box-shadow 0.2s;
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(76, 71, 247, 0.4);
+      }
+      .user-info {
+        background: #f8f9ff;
+        padding: 20px;
+        border-radius: 8px;
+        margin-top: 20px;
+      }
+      .info-row {
+        margin: 10px 0;
+      }
+      .label {
+        font-weight: 600;
+        color: #666;
+        font-size: 12px;
+        text-transform: uppercase;
+      }
+      .value {
+        color: #333;
+        font-size: 16px;
+        word-break: break-all;
+      }
+      .logout-btn {
+        background: #dc3545;
+        margin-top: 20px;
+      }
+      .logout-btn:hover {
+        background: #c82333;
+        box-shadow: 0 4px 12px rgba(220, 53, 69, 0.4);
+      }
+      .status {
+        padding: 12px;
+        border-radius: 6px;
+        margin: 15px 0;
+      }
+      .status.info {
+        background: #d1ecf1;
+        color: #0c5460;
+      }
+      .status.info ul {
+        margin: 10px 0;
+        padding-left: 20px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <%= yield %>
+  </body>
+</html>

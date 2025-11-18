@@ -1,0 +1,40 @@
+<div class="container">
+  <h1>🌐 Unstoppable Domains Login</h1>
+  <p>Authenticate with your Web3 domain (e.g., yourname.crypto)</p>
+  
+  <% if user_signed_in? %>
+    <div class="user-info">
+      <h2>Welcome! 👋</h2>
+      
+      <div class="info-row">
+        <div class="label">Unstoppable Domain</div>
+        <div class="value"><%= current_user.unstoppable_domain %></div>
+      </div>
+      
+      <div class="info-row">
+        <div class="label">Wallet Address</div>
+        <div class="value"><%= current_user.wallet_address %></div>
+      </div>
+      
+      <% if current_user.email.present? %>
+        <div class="info-row">
+          <div class="label">Email</div>
+          <div class="value"><%= current_user.email %></div>
+        </div>
+      <% end %>
+      
+      <%= button_to 'Logout', logout_path, method: :delete, class: 'btn logout-btn' %>
+    </div>
+  <% else %>
+    <div class="status info">
+      <strong>Setup Checklist:</strong>
+      <ul>
+        <li>✓ Set UNSTOPPABLE_CLIENT_ID in .env</li>
+        <li>✓ Set UNSTOPPABLE_CLIENT_SECRET in .env</li>
+        <li>✓ Configure redirect URI: http://localhost:3000/auth/unstoppable/callback</li>
+      </ul>
+    </div>
+    
+    <%= link_to '🌐 Login with Unstoppable', '/auth/unstoppable', class: 'btn', data: { turbo: false } %>
+  <% end %>
+</div>

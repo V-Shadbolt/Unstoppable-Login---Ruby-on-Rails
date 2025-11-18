@@ -1,0 +1,21 @@
+.btn-unstoppable {
+    background: linear-gradient(135deg, #4c47f7 0%, #6b66ff 100%);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  
+  .btn-unstoppable:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(76, 71, 247, 0.4);
+  }
+  
+  .btn-unstoppable:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
