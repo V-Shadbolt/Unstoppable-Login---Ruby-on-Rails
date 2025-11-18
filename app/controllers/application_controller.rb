@@ -11,7 +11,7 @@ class ApplicationController < ActionController::Base
 
   def authenticate_user!
     unless user_signed_in?
-      redirect_to root_path, alert: 'Please log in to continue.'
+      redirect_to root_path, alert: "Please log in to continue."
     end
   end
 
@@ -21,20 +21,20 @@ class ApplicationController < ActionController::Base
     return if session[:token_expires_at] && Time.at(session[:token_expires_at]) > Time.now
 
     response = HTTParty.post(
-      'https://auth.unstoppabledomains.com/oauth2/token',
+      "https://auth.unstoppabledomains.com/oauth2/token",
       body: {
-        grant_type: 'refresh_token',
+        grant_type: "refresh_token",
         refresh_token: session[:refresh_token],
-        client_id: ENV['UNSTOPPABLE_CLIENT_ID'],
-        client_secret: ENV['UNSTOPPABLE_CLIENT_SECRET']
+        client_id: ENV["UNSTOPPABLE_CLIENT_ID"],
+        client_secret: ENV["UNSTOPPABLE_CLIENT_SECRET"]
       }
     )
 
     if response.success?
       token_data = JSON.parse(response.body)
-      session[:access_token] = token_data['access_token']
-      session[:token_expires_at] = Time.now.to_i + token_data['expires_in']
-      session[:refresh_token] = token_data['refresh_token'] if token_data['refresh_token']
+      session[:access_token] = token_data["access_token"]
+      session[:token_expires_at] = Time.now.to_i + token_data["expires_in"]
+      session[:refresh_token] = token_data["refresh_token"] if token_data["refresh_token"]
     else
       reset_session
     end

@@ -13,17 +13,17 @@ Rails.application.routes.draw do
   root "home#index"
 
   # OmniAuth routes for Unstoppable Domains
-  get '/auth/:provider/callback', to: 'sessions#create'
-  post '/auth/:provider/callback', to: 'sessions#create' # Some OAuth flows use POST
-  get '/auth/failure', to: 'sessions#failure'
-  
+  get "/auth/:provider/callback", to: "sessions#create"
+  post "/auth/:provider/callback", to: "sessions#create" # Some OAuth flows use POST
+  get "/auth/failure", to: "sessions#failure"
+
   # Session management
-  delete '/logout', to: 'sessions#destroy'
-  get '/auth/unstoppable', to: 'sessions#unstoppable'
+  delete "/logout", to: "sessions#destroy"
+  get "/auth/unstoppable", to: "sessions#unstoppable"
 
   # API routes for token exchange (for popup flow)
   namespace :api do
-    post 'unstoppable/token', to: 'unstoppable#token'
-    get 'unstoppable/user', to: 'unstoppable#user'
+    post "unstoppable/token", to: "unstoppable#token"
+    get "unstoppable/user", to: "unstoppable#user"
   end
 end
