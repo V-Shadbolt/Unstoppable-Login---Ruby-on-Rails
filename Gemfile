@@ -67,7 +67,7 @@ end
 
 
 gem "omniauth", "~> 2.1"
-gem "omniauth-oauth2", "~> 1.8"
+gem "omniauth-oauth2", "~> 1.9"
 gem "omniauth-rails_csrf_protection", "~> 1.0"
 gem "jwt", "~> 2.7"
 gem "httparty", "~> 0.21"
