@@ -157,7 +157,7 @@ GEM
     jbuilder (2.14.1)
       actionview (>= 7.0.0)
       activesupport (>= 7.0.0)
-    json (2.16.0)
+    json (2.18.0)
     jwt (2.10.2)
       base64
     kamal (2.8.2)
@@ -236,8 +236,8 @@ GEM
       logger
       rack (>= 2.2.3)
       rack-protection
-    omniauth-oauth2 (1.8.0)
-      oauth2 (>= 1.4, < 3)
+    omniauth-oauth2 (1.9.0)
+      oauth2 (>= 2.0.2, < 3)
       omniauth (~> 2.0)
     omniauth-rails_csrf_protection (1.0.2)
       actionpack (>= 4.2)
@@ -448,7 +448,7 @@ DEPENDENCIES
   jwt (~> 2.7)
   kamal
   omniauth (~> 2.1)
-  omniauth-oauth2 (~> 1.8)
+  omniauth-oauth2 (~> 1.9)
   omniauth-rails_csrf_protection (~> 1.0)
   propshaft
   puma (>= 5.0)
